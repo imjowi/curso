@@ -1,0 +1,170 @@
+[gd_scene format=3 uid="uid://dm7oyff4ombuj"]
+
+[ext_resource type="Texture2D" uid="uid://b4mh6yb5ft7tw" path="res://player/sprites/hero.png" id="2_rgyib"]
+[ext_resource type="Script" uid="uid://dyrn41rm5sir5" path="res://player/states/00_player_state.gd" id="2_rkbax"]
+[ext_resource type="Script" uid="uid://dtsrwyf335sld" path="res://player/scripts/player.gd" id="2_yw30f"]
+[ext_resource type="Script" uid="uid://bymxf7pmu11ml" path="res://player/states/run.gd" id="3_g1dw6"]
+[ext_resource type="Script" uid="uid://hpml5fwa0swd" path="res://player/states/idle.gd" id="3_yw30f"]
+[ext_resource type="Script" uid="uid://b3p4qm0snng4b" path="res://player/states/jump.gd" id="5_g6k8r"]
+[ext_resource type="Script" uid="uid://l8es4mcmmthk" path="res://player/states/fall.gd" id="6_boad6"]
+[ext_resource type="Script" uid="uid://fnt6ldjh53i" path="res://player/states/crouch.gd" id="7_boad6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kqu6x"]
+size = Vector2(14, 44)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_boad6"]
+size = Vector2(14, 28)
+
+[sub_resource type="Animation" id="Animation_rgyib"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_hg6s5"]
+resource_name = "crouch"
+length = 0.35
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [20, 21, 22, 23]
+}
+
+[sub_resource type="Animation" id="Animation_8t03j"]
+resource_name = "fall"
+length = 0.06666667
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [30]
+}
+
+[sub_resource type="Animation" id="Animation_2ieo8"]
+resource_name = "idle"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_ebec5"]
+resource_name = "jump"
+length = 0.5
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [24, 25, 26, 27, 28]
+}
+
+[sub_resource type="Animation" id="Animation_yllr7"]
+resource_name = "run"
+length = 0.8
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [14, 15, 16, 17, 18, 19, 12, 13]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kb6p2"]
+_data = {
+&"RESET": SubResource("Animation_rgyib"),
+&"crouch": SubResource("Animation_hg6s5"),
+&"fall": SubResource("Animation_8t03j"),
+&"idle": SubResource("Animation_2ieo8"),
+&"jump": SubResource("Animation_ebec5"),
+&"run": SubResource("Animation_yllr7")
+}
+
+[node name="Player" type="CharacterBody2D" unique_id=1096928508]
+script = ExtResource("2_yw30f")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=337387734]
+position = Vector2(0, -37)
+scale = Vector2(1, 0.9583333)
+texture = ExtResource("2_rgyib")
+hframes = 16
+vframes = 4
+script = ExtResource("2_rkbax")
+
+[node name="CollisionStand" type="CollisionShape2D" parent="." unique_id=1365390291]
+position = Vector2(0, -22)
+shape = SubResource("RectangleShape2D_kqu6x")
+
+[node name="CollisionCrouch" type="CollisionShape2D" parent="." unique_id=965458265]
+position = Vector2(0, -14)
+shape = SubResource("RectangleShape2D_boad6")
+disabled = true
+
+[node name="States" type="Node" parent="." unique_id=2094193263]
+
+[node name="Idle" type="Node" parent="States" unique_id=696522911]
+unique_name_in_owner = true
+script = ExtResource("3_yw30f")
+
+[node name="Run" type="Node" parent="States" unique_id=379882414]
+unique_name_in_owner = true
+script = ExtResource("3_g1dw6")
+
+[node name="Jump" type="Node" parent="States" unique_id=1059441127]
+unique_name_in_owner = true
+script = ExtResource("5_g6k8r")
+
+[node name="Fall" type="Node" parent="States" unique_id=1778896088]
+unique_name_in_owner = true
+script = ExtResource("6_boad6")
+jump_buffer_time = 0.1
+
+[node name="Crouch" type="Node" parent="States" unique_id=277271664]
+unique_name_in_owner = true
+script = ExtResource("7_boad6")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=366573828]
+libraries/ = SubResource("AnimationLibrary_kb6p2")

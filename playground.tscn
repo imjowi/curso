@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://culhxqt7sirnd"]
+
+[ext_resource type="PackedScene" uid="uid://dm7oyff4ombuj" path="res://player/player.tscn" id="1_rupst"]
+[ext_resource type="Texture2D" uid="uid://mpvgu1lhpfc2" path="res://vecteezy_simple-brown-cookies-of-illustration_7583622.jpg" id="2_wt17y"]
+
+[sub_resource type="Gradient" id="Gradient_edjgo"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rupst"]
+gradient = SubResource("Gradient_edjgo")
+width = 32
+height = 32
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_edjgo"]
+size = Vector2(32, 32)
+
+[node name="Playground" type="Node2D" unique_id=496378830]
+
+[node name="Player" parent="." unique_id=1096928508 instance=ExtResource("1_rupst")]
+position = Vector2(250, 55)
+
+[node name="terrain" type="Node" parent="." unique_id=1382517444]
+
+[node name="Sprite2D" type="Sprite2D" parent="terrain" unique_id=1030973157]
+position = Vector2(243.00002, 239)
+scale = Vector2(15.9375, 1)
+texture = SubResource("GradientTexture2D_rupst")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="terrain/Sprite2D" unique_id=1448601912]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="terrain/Sprite2D/StaticBody2D" unique_id=1631315896]
+shape = SubResource("RectangleShape2D_edjgo")
+
+[node name="Sprite2D2" type="Sprite2D" parent="terrain" unique_id=551244740]
+position = Vector2(12.999989, 121.5)
+scale = Vector2(1.6874994, 7.7812495)
+texture = SubResource("GradientTexture2D_rupst")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="terrain/Sprite2D2" unique_id=1233811029]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="terrain/Sprite2D2/StaticBody2D" unique_id=1798177324]
+shape = SubResource("RectangleShape2D_edjgo")
+
+[node name="Sprite2D3" type="Sprite2D" parent="terrain" unique_id=315951559]
+position = Vector2(414, 203.75)
+scale = Vector2(2.3125, 2.6718743)
+texture = SubResource("GradientTexture2D_rupst")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="terrain/Sprite2D3" unique_id=1110388719]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="terrain/Sprite2D3/StaticBody2D" unique_id=1369973872]
+light_mask = 2
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_edjgo")
+
+[node name="Sprite2D4" type="Sprite2D" parent="terrain" unique_id=10719079]
+position = Vector2(85.51088, 196.89713)
+rotation = -0.9528846
+scale = Vector2(1.4122009, 5.4125533)
+texture = SubResource("GradientTexture2D_rupst")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="terrain/Sprite2D4" unique_id=1417110403]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="terrain/Sprite2D4/StaticBody2D" unique_id=665463607]
+shape = SubResource("RectangleShape2D_edjgo")
+
+[node name="Sprite2D5" type="Sprite2D" parent="terrain" unique_id=1431065092]
+position = Vector2(213.00002, 104)
+rotation = -1.5707964
+scale = Vector2(1.2372007, 6.5125523)
+texture = SubResource("GradientTexture2D_rupst")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="terrain/Sprite2D5" unique_id=149521883]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="terrain/Sprite2D5/StaticBody2D" unique_id=1278263444]
+shape = SubResource("RectangleShape2D_edjgo")
+
+[node name="VecteezySimpleBrownCookiesOfIllustration7583622" type="Sprite2D" parent="." unique_id=1405619733]
+top_level = true
+position = Vector2(414, 189)
+scale = Vector2(0.03619791, 0.03720238)
+texture = ExtResource("2_wt17y")

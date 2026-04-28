@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dm7oyff4ombuj"]
+
+[ext_resource type="Script" uid="uid://dtsrwyf335sld" path="res://player/scripts/player.gd" id="1_oul6g"]
+[ext_resource type="Script" uid="uid://hpml5fwa0swd" path="res://player/states/idle.gd" id="2_rkbax"]
+[ext_resource type="Script" uid="uid://bymxf7pmu11ml" path="res://player/states/run.gd" id="3_g1dw6"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_kqu6x"]
+size = Vector2(18, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kqu6x"]
+size = Vector2(14, 44)
+
+[node name="Player" type="CharacterBody2D" unique_id=1096928508]
+script = ExtResource("1_oul6g")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=337387734]
+position = Vector2(0, -24)
+texture = SubResource("PlaceholderTexture2D_kqu6x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1365390291]
+position = Vector2(0, -22)
+shape = SubResource("RectangleShape2D_kqu6x")
+
+[node name="States" type="Node" parent="." unique_id=2094193263]
+
+[node name="Idle" type="Node" parent="States" unique_id=696522911]
+script = ExtResource("2_rkbax")
+
+[node name="Run" type="Node" parent="States" unique_id=379882414]
+script = ExtResource("3_g1dw6")
