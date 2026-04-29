@@ -34,7 +34,7 @@ func _ready() -> void:
 
 func _unhandled_input( event: InputEvent) -> void:
 	change_state( current_state.handle_input( event) )
-
+	pass
 
 func _process( _delta: float ) -> void:
 	update_direction()
@@ -48,7 +48,6 @@ func _physics_process( _delta: float ) -> void:
 		velocity.x = -100
 	elif Input.is_action_pressed("right"):
 		velocity.x = 100
-	
 	velocity.y += gravity * _delta * grtavity_multipler
 	
 	if Input.is_action_pressed("jump")	and is_on_floor():
@@ -81,6 +80,7 @@ func initialize_states() -> void:
 		
 	change_state( current_state )
 	current_state.enter()
+	$Label.text = current_state.name
 	pass
 
 
@@ -97,7 +97,8 @@ func change_state( new_state : PlayerState ) -> void:
 	states.push_front( new_state )
 	current_state.enter()
 	states.resize ( 3 )
-		
+	$Label.text = current_state.name
+	
 	pass
 
 
